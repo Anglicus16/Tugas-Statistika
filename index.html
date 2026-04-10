@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Statistika Superchat Moona Hoshinova</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --deep-navy: #0a0a1a;
+    --purple-dark: #1a0a3d;
+    --purple-mid: #2d1b69;
+    --purple-accent: #6b3fa0;
+    --purple-light: #9b6fd4;
+    --moon-gold: #f0c040;
+    --moon-gold-light: #f8e08a;
+    --star-white: #e8e0f8;
+    --pale-blue: #b8c8f0;
+    --aqua: #60c8d8;
+    --bg-card: rgba(26,10,61,0.6);
+    --border-glow: rgba(107,63,160,0.5);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { background-color:var(--deep-navy); color:var(--star-white); font-family:'Crimson Pro',serif; font-size:17px; line-height:1.7; overflow-x:hidden; }
+  body::before { content:''; position:fixed; inset:0; background-image: radial-gradient(1px 1px at 10% 15%,rgba(248,224,138,.8) 0%,transparent 100%), radial-gradient(1px 1px at 25% 60%,rgba(232,224,248,.6) 0%,transparent 100%), radial-gradient(1.5px 1.5px at 40% 30%,rgba(248,224,138,.9) 0%,transparent 100%), radial-gradient(1px 1px at 55% 80%,rgba(184,200,240,.7) 0%,transparent 100%), radial-gradient(1px 1px at 70% 20%,rgba(232,224,248,.5) 0%,transparent 100%), radial-gradient(1.5px 1.5px at 80% 55%,rgba(248,224,138,.8) 0%,transparent 100%), radial-gradient(1px 1px at 90% 40%,rgba(184,200,240,.6) 0%,transparent 100%), radial-gradient(1px 1px at 15% 90%,rgba(232,224,248,.7) 0%,transparent 100%), radial-gradient(1px 1px at 35% 10%,rgba(248,224,138,.6) 0%,transparent 100%), radial-gradient(1.5px 1.5px at 62% 45%,rgba(155,111,212,.8) 0%,transparent 100%), radial-gradient(1px 1px at 5% 50%,rgba(248,224,138,.7) 0%,transparent 100%), radial-gradient(2px 2px at 48% 65%,rgba(96,200,216,.5) 0%,transparent 100%), radial-gradient(1px 1px at 75% 85%,rgba(232,224,248,.6) 0%,transparent 100%), radial-gradient(1px 1px at 93% 10%,rgba(248,224,138,.9) 0%,transparent 100%); pointer-events:none; z-index:0; }
+  body::after { content:''; position:fixed; inset:0; background: radial-gradient(ellipse 60% 40% at 20% 0%,rgba(45,27,105,.5) 0%,transparent 60%), radial-gradient(ellipse 50% 50% at 80% 100%,rgba(26,10,61,.7) 0%,transparent 60%); pointer-events:none; z-index:0; }
+
+  nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:16px 48px; background:rgba(10,10,26,.85); backdrop-filter:blur(16px); border-bottom:1px solid var(--border-glow); }
+  .nav-logo { font-family:'Cinzel Decorative',serif; font-size:13px; color:var(--moon-gold); letter-spacing:2px; text-shadow:0 0 12px rgba(240,192,64,.6); }
+  .nav-logo span { color:var(--purple-light); }
+  nav ul { list-style:none; display:flex; gap:28px; }
+  nav ul li a { font-family:'Space Mono',monospace; font-size:11px; color:var(--pale-blue); text-decoration:none; letter-spacing:2px; text-transform:uppercase; transition:color .3s; position:relative; }
+  nav ul li a::after { content:''; position:absolute; bottom:-4px; left:0; right:0; height:1px; background:var(--moon-gold); transform:scaleX(0); transition:transform .3s; transform-origin:left; }
+  nav ul li a:hover { color:var(--moon-gold); }
+  nav ul li a:hover::after { transform:scaleX(1); }
+
+  #beranda { position:relative; z-index:1; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:120px 48px 80px; }
+  .moon-decoration { position:absolute; top:90px; right:8%; width:180px; height:180px; border-radius:50%; background:radial-gradient(circle at 35% 35%,#f8e8a0 0%,#e8c840 30%,#c89818 60%,#8b5e00 85%,rgba(139,94,0,0) 100%); box-shadow:0 0 40px rgba(240,192,64,.4),0 0 80px rgba(240,192,64,.2); animation:moonFloat 6s ease-in-out infinite; }
+  .moon-decoration::before { content:''; position:absolute; top:20px; left:20px; width:28px; height:28px; border-radius:50%; background:rgba(139,94,0,.4); box-shadow:48px 18px 0 rgba(139,94,0,.3),85px 55px 0 9px rgba(139,94,0,.25); }
+  @keyframes moonFloat { 0%,100%{transform:translateY(0) rotate(0deg)} 50%{transform:translateY(-20px) rotate(3deg)} }
+  .hero-badge { font-family:'Space Mono',monospace; font-size:10px; letter-spacing:4px; color:var(--aqua); text-transform:uppercase; margin-bottom:24px; animation:fadeUp .8s ease both; }
+  .hero-title { font-family:'Cinzel Decorative',serif; font-size:clamp(28px,5vw,60px); font-weight:900; line-height:1.15; margin-bottom:16px; background:linear-gradient(135deg,var(--moon-gold-light) 0%,var(--moon-gold) 40%,var(--purple-light) 70%,var(--aqua) 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; filter:drop-shadow(0 0 20px rgba(240,192,64,.3)); animation:fadeUp .8s ease .1s both; }
+  .hero-subtitle { font-size:20px; font-style:italic; color:var(--pale-blue); margin-bottom:12px; animation:fadeUp .8s ease .2s both; }
+  .hero-meta { font-family:'Space Mono',monospace; font-size:12px; color:var(--purple-light); letter-spacing:3px; margin-bottom:48px; animation:fadeUp .8s ease .3s both; }
+  .hero-meta .editable { color:var(--moon-gold); background:rgba(240,192,64,.1); border:1px dashed rgba(240,192,64,.3); padding:2px 8px; border-radius:4px; font-style:italic; }
+  .hero-divider { width:200px; height:1px; background:linear-gradient(90deg,transparent,var(--moon-gold),var(--purple-light),transparent); margin:0 auto 48px; animation:fadeUp .8s ease .4s both; }
+  .hero-desc { max-width:640px; font-size:18px; color:rgba(232,224,248,.85); animation:fadeUp .8s ease .5s both; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+  section { position:relative; z-index:1; padding:100px 48px; max-width:1100px; margin:0 auto; }
+  .section-header { text-align:center; margin-bottom:56px; }
+  .section-eyebrow { font-family:'Space Mono',monospace; font-size:10px; letter-spacing:4px; color:var(--aqua); text-transform:uppercase; margin-bottom:16px; display:block; }
+  .section-title { font-family:'Cinzel Decorative',serif; font-size:clamp(22px,4vw,38px); font-weight:700; color:var(--moon-gold); text-shadow:0 0 20px rgba(240,192,64,.3); margin-bottom:16px; }
+  .section-line { width:80px; height:2px; background:linear-gradient(90deg,var(--purple-accent),var(--moon-gold)); margin:0 auto; }
+
+  .card { background:var(--bg-card); border:1px solid var(--border-glow); border-radius:16px; padding:32px; backdrop-filter:blur(12px); transition:border-color .3s,transform .3s,box-shadow .3s; position:relative; overflow:hidden; }
+  .card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,transparent,var(--moon-gold),var(--purple-light),transparent); opacity:0; transition:opacity .3s; }
+  .card:hover { border-color:rgba(155,111,212,.8); transform:translateY(-4px); box-shadow:0 16px 48px rgba(107,63,160,.3); }
+  .card:hover::before { opacity:1; }
+  .card-title { font-family:'Cinzel Decorative',serif; font-size:16px; color:var(--moon-gold); margin-bottom:16px; }
+  .card p { color:rgba(232,224,248,.8); font-size:16px; }
+  .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .mb32 { margin-bottom:32px; }
+
+  .table-wrapper { overflow-x:auto; border-radius:12px; border:1px solid var(--border-glow); }
+  table { width:100%; border-collapse:collapse; font-family:'Space Mono',monospace; font-size:12px; }
+  thead { background:linear-gradient(90deg,var(--purple-mid),var(--purple-dark)); }
+  thead th { padding:13px 14px; text-align:left; color:var(--moon-gold); font-size:10px; letter-spacing:2px; text-transform:uppercase; border-bottom:1px solid var(--border-glow); }
+  tbody tr { border-bottom:1px solid rgba(107,63,160,.2); transition:background .2s; }
+  tbody tr:nth-child(even) { background:rgba(45,27,105,.2); }
+  tbody tr:hover { background:rgba(107,63,160,.2); }
+  tbody td { padding:11px 14px; color:var(--star-white); }
+  tbody td:first-child { color:var(--pale-blue); }
+  tfoot tr { background:rgba(45,27,105,.4); border-top:2px solid var(--purple-accent); }
+  tfoot td { padding:12px 14px; color:var(--moon-gold); font-weight:700; }
+
+  .stats-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:32px; }
+  .stat-box { background:rgba(45,27,105,.4); border:1px solid var(--border-glow); border-radius:12px; padding:24px; text-align:center; transition:transform .3s,box-shadow .3s; }
+  .stat-box:hover { transform:translateY(-4px); box-shadow:0 12px 32px rgba(107,63,160,.4); }
+  .stat-label { font-family:'Space Mono',monospace; font-size:10px; letter-spacing:3px; color:var(--aqua); text-transform:uppercase; margin-bottom:8px; display:block; }
+  .stat-value { font-family:'Cinzel Decorative',serif; font-size:20px; color:var(--moon-gold); text-shadow:0 0 12px rgba(240,192,64,.4); }
+  .stat-desc { font-size:13px; color:var(--purple-light); margin-top:6px; font-style:italic; }
+
+  .diagram-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .diagram-full { grid-column:1 / -1; }
+  .diagram-img { width:100%; border-radius:12px; border:1px solid var(--border-glow); display:block; }
+
+  .konten { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .quote-box { grid-column:1 / -1; background:linear-gradient(135deg,rgba(45,27,105,.5),rgba(26,10,61,.7)); border:1px solid rgba(240,192,64,.3); border-left:4px solid var(--moon-gold); border-radius:8px; padding:28px 32px; font-style:italic; font-size:18px; color:var(--moon-gold-light); line-height:1.8; position:relative; }
+  .quote-box::before { content:'"'; position:absolute; top:-10px; left:20px; font-size:80px; color:rgba(240,192,64,.2); font-family:'Cinzel Decorative',serif; line-height:1; }
+
+  .glow-line { height:1px; background:linear-gradient(90deg,transparent 0%,var(--purple-accent) 20%,var(--moon-gold) 50%,var(--purple-accent) 80%,transparent 100%); opacity:.4; }
+  .note { font-family:'Space Mono',monospace; font-size:11px; color:rgba(96,200,216,.7); font-style:italic; margin-top:8px; padding:8px 12px; background:rgba(96,200,216,.05); border-left:2px solid rgba(96,200,216,.3); border-radius:0 4px 4px 0; }
+  .sumber { font-family:'Space Mono',monospace; font-size:11px; color:rgba(155,111,212,.8); padding:6px 12px; background:rgba(107,63,160,.15); border-radius:4px; display:inline-block; }
+
+  footer { position:relative; z-index:1; text-align:center; padding:48px; border-top:1px solid var(--border-glow); background:rgba(10,10,26,.6); }
+  .footer-moon { font-size:32px; margin-bottom:12px; display:block; animation:moonFloat 4s ease-in-out infinite; }
+  footer p { font-family:'Space Mono',monospace; font-size:11px; color:rgba(155,111,212,.6); letter-spacing:2px; }
+  footer strong { color:var(--moon-gold); }
+
+  ::-webkit-scrollbar { width:6px; }
+  ::-webkit-scrollbar-track { background:var(--deep-navy); }
+  ::-webkit-scrollbar-thumb { background:var(--purple-accent); border-radius:3px; }
+
+  @media (max-width:768px) {
+    nav { padding:14px 20px; }
+    nav ul { gap:14px; }
+    section { padding:80px 20px; }
+    .grid-2,.diagram-grid,.konten,.stats-grid { grid-template-columns:1fr; }
+    .moon-decoration { width:100px; height:100px; top:90px; right:4%; }
+    .diagram-full { grid-column:auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">🌙 <span>Statistika</span> · XI</div>
+  <ul>
+    <li><a href="#beranda">Beranda</a></li>
+    <li><a href="#data">Data</a></li>
+    <li><a href="#pengolahan">Pengolahan</a></li>
+    <li><a href="#diagram">Diagram</a></li>
+    <li><a href="#kesimpulan">Kesimpulan</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="beranda">
+  <div class="moon-decoration"></div>
+  <span class="hero-badge">✦ Proyek Kokurikuler Matematika · Statistika ✦</span>
+  <h1 class="hero-title">Analisis Superchat<br>Moona Hoshinova</h1>
+  <p class="hero-subtitle">Revenue Superchat 20 Stream Terakhir (Nov 2025 – Apr 2026)</p>
+  <p class="hero-meta">
+    <span class="editable">Ipan Maulana</span> &nbsp;·&nbsp;
+    <span class="editable">Kelas XI TKJ 2</span> &nbsp;·&nbsp;
+    <span class="editable">2026</span>
+  </p>
+  <div class="hero-divider"></div>
+  <p class="hero-desc">
+    Penelitian ini menganalisis revenue superchat dari 20 stream terakhir
+    <em>Moona Hoshinova</em> (hololive Indonesia), mencakup distribusi frekuensi,
+    mean, median, modus, serta diagram penyajian data.
+  </p>
+</section>
+
+<div class="glow-line"></div>
+
+<!-- DATA -->
+<section id="data">
+  <div class="section-header">
+    <span class="section-eyebrow">✦ Bab I ✦</span>
+    <h2 class="section-title">Data Penelitian</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="grid-2 mb32">
+    <div class="card">
+      <h3 class="card-title">Latar Belakang</h3>
+      <p>
+        Moona Hoshinova adalah VTuber dari hololive Indonesia generasi pertama yang aktif melakukan
+        live streaming di YouTube. Salah satu sumber pendapatannya adalah <em>superchat</em> —
+        fitur YouTube yang memungkinkan penonton membayar untuk menyorot pesan mereka saat live.
+        Penelitian ini bertujuan menganalisis distribusi dan ukuran pemusatan revenue superchat
+        Moona pada 20 stream terakhirnya.
+      </p>
+    </div>
+    <div class="card">
+      <h3 class="card-title">Metode Pengumpulan Data</h3>
+      <p>
+        Data dikumpulkan secara <em>sekunder</em> melalui platform analitik
+        <strong style="color:var(--moon-gold)">Playboard.co</strong>, yang mencatat revenue
+        superchat per stream. Data mencakup 20 stream dengan superchat tercatat pada periode
+        <strong style="color:var(--aqua)">November 2025 – April 2026</strong>.
+        Satuan: <strong style="color:var(--aqua)">IDR (Rupiah Indonesia)</strong>.
+      </p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 class="card-title">Tabel Data Mentah</h3>
+    <span class="sumber">📊 Sumber: Playboard.co — Moona Hoshinova Ch. hololive-ID</span>
+    <br><br>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>No.</th>
+            <th>Judul Stream</th>
+            <th>Tanggal</th>
+            <th>Superchat (IDR)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>【Heartopia】 Me on heartopia world?!</td><td>04 Apr 2026</td><td>1.410.973</td></tr>
+          <tr><td>2</td><td>【Gemporium】 Main!</td><td>01 Apr 2026</td><td>890.773</td></tr>
+          <tr><td>3</td><td>【Monster Hunter Stories 3】 More Journey Awaits!</td><td>13 Mar 2026</td><td>412.578</td></tr>
+          <tr><td>4</td><td>【Anno 1800】 New World let's go!</td><td>11 Mar 2026</td><td>617.966</td></tr>
+          <tr><td>5</td><td>【Anno 1800】 i will try my best to not ruin the city</td><td>23 Feb 2026</td><td>335.571</td></tr>
+          <tr><td>6</td><td>【Anno 1800】 alright, This is the plan</td><td>19 Feb 2026</td><td>528.599</td></tr>
+          <tr><td>7</td><td>【#AnotherMoonDay】 Let's Make a Birthday Cake!</td><td>15 Feb 2026</td><td>3.751.690</td></tr>
+          <tr><td>8</td><td>【#AnotherMoonDay】 MoonUtau Radio!</td><td>15 Feb 2026</td><td>6.730.044</td></tr>
+          <tr><td>9</td><td>【#AnotherMoonDay】 Birthday Countdown!</td><td>14 Feb 2026</td><td>9.826.873</td></tr>
+          <tr><td>10</td><td>【Monster Hunter Stories 3】 The Hunt Begins!</td><td>07 Feb 2026</td><td>414.999</td></tr>
+          <tr><td>11</td><td>【MyVoiceZoo】 Let me dub that.</td><td>04 Feb 2026</td><td>286.032</td></tr>
+          <tr><td>12</td><td>【holocafe】 New Year, New Cafe</td><td>10 Jan 2026</td><td>1.032.295</td></tr>
+          <tr><td>13</td><td>【MoonUtau】 Chill for karaoke【Archive】</td><td>25 Des 2025</td><td>1.505.414</td></tr>
+          <tr><td>14</td><td>【PowerWash Simulator】 Chu Chu Water Gun!</td><td>04 Des 2025</td><td>197.580</td></tr>
+          <tr><td>15</td><td>【New Accessories】 I just went to a salon and look…</td><td>28 Nov 2025</td><td>4.940.323</td></tr>
+          <tr><td>16</td><td>【holoEarth】 Time to watch the concert!</td><td>26 Nov 2025</td><td>304.098</td></tr>
+          <tr><td>17</td><td>【MoonUtau】 Karaoke time!!【UNARCHIVE】</td><td>24 Nov 2025</td><td>2.192.395</td></tr>
+          <tr><td>18</td><td>【RV There Yet?】 Bruuuuuumm</td><td>18 Nov 2025</td><td>82.236</td></tr>
+          <tr><td>19</td><td>【Tiny Travel Tips】 Sweet Guide to Indonesia</td><td>14 Nov 2025</td><td>900.832</td></tr>
+          <tr><td>20</td><td>【FANTASY LIFE i】 Ginor up our level!</td><td>06 Nov 2025</td><td>224.515</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><td colspan="3">Total (Σx)</td><td>36.585.786</td></tr>
+        </tfoot>
+      </table>
+    </div>
+    <p class="note">Data diurutkan dari stream terbaru ke terlama · n = 20 data</p>
+  </div>
+</section>
+
+<div class="glow-line"></div>
+
+<!-- PENGOLAHAN -->
+<section id="pengolahan">
+  <div class="section-header">
+    <span class="section-eyebrow">✦ Bab II ✦</span>
+    <h2 class="section-title">Pengolahan Data</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- Distribusi Frekuensi -->
+  <div class="card mb32">
+    <h3 class="card-title">Tabel Distribusi Frekuensi</h3>
+    <p class="note">k = 5 kelas · p = 2.000.000 · Titik tengah (xᵢ) bulat · n = 20</p>
+    <br>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Kelas</th>
+            <th>Interval (IDR)</th>
+            <th>Titik Tengah (xᵢ)</th>
+            <th>Frekuensi (fᵢ)</th>
+            <th>fᵢ · xᵢ</th>
+            <th>Frek. Kumulatif</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>1 – 2.000.000</td>
+            <td>1.000.000</td>
+            <td><strong style="color:var(--moon-gold)">15</strong></td>
+            <td>15.000.000</td>
+            <td>15</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>2.000.001 – 4.000.000</td>
+            <td>3.000.000</td>
+            <td>2</td>
+            <td>6.000.000</td>
+            <td>17</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>4.000.001 – 6.000.000</td>
+            <td>5.000.000</td>
+            <td>1</td>
+            <td>5.000.000</td>
+            <td>18</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>6.000.001 – 8.000.000</td>
+            <td>7.000.000</td>
+            <td>1</td>
+            <td>7.000.000</td>
+            <td>19</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>8.000.001 – 10.000.000</td>
+            <td>9.000.000</td>
+            <td>1</td>
+            <td>9.000.000</td>
+            <td>20</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="3">Jumlah</td>
+            <td>Σfᵢ = 20</td>
+            <td>Σfᵢ·xᵢ = 42.000.000</td>
+            <td>—</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+
+  <!-- Stat Boxes -->
+  <div class="stats-grid">
+    <div class="stat-box">
+      <span class="stat-label">Mean (x̄)</span>
+      <div class="stat-value">Rp 2.100.000</div>
+      <div class="stat-desc">Σfᵢ·xᵢ / n = 42.000.000 / 20</div>
+    </div>
+    <div class="stat-box">
+      <span class="stat-label">Median (Me)</span>
+      <div class="stat-value">Rp 1.333.334</div>
+      <div class="stat-desc">Kelas 1 · L=1 · F=0 · f=15 · p=2jt</div>
+    </div>
+    <div class="stat-box">
+      <span class="stat-label">Modus (Mo)</span>
+      <div class="stat-value">Rp 1.071.430</div>
+      <div class="stat-desc">Kelas 1 · d₁=15 · d₂=13 · p=2jt</div>
+    </div>
+  </div>
+
+  <br>
+
+  <!-- Langkah Perhitungan -->
+  <div class="card">
+    <h3 class="card-title">Langkah Perhitungan</h3>
+    <br>
+    <p style="color:var(--pale-blue); font-family:'Space Mono',monospace; font-size:13px; line-height:2.6;">
+
+      <strong style="color:var(--moon-gold)">▸ MEAN (x̄)</strong><br>
+      x̄ = Σ(fᵢ · xᵢ) / n<br>
+      x̄ = 42.000.000 / 20<br>
+      x̄ = <strong style="color:var(--aqua)">Rp 2.100.000</strong>
+
+      <br><br>
+
+      <strong style="color:var(--moon-gold)">▸ MEDIAN (Me)</strong><br>
+      n/2 = 20/2 = 10 → kelas median: Kelas 1 (1 – 2.000.000, FK=15 ≥ 10)<br>
+      L = 1 &nbsp;|&nbsp; F = 0 &nbsp;|&nbsp; f = 15 &nbsp;|&nbsp; p = 2.000.000<br>
+      Me = L + ((n/2 − F) / f) × p<br>
+      Me = 1 + ((10 − 0) / 15) × 2.000.000<br>
+      Me = 1 + (10/15) × 2.000.000<br>
+      Me = 1 + 1.333.333<br>
+      Me ≈ <strong style="color:var(--aqua)">Rp 1.333.334</strong>
+
+      <br><br>
+
+      <strong style="color:var(--moon-gold)">▸ MODUS (Mo)</strong><br>
+      Kelas modus → frekuensi terbesar: Kelas 1 (f = 15)<br>
+      L = 1 &nbsp;|&nbsp; d₁ = 15 − 0 = 15 &nbsp;|&nbsp; d₂ = 15 − 2 = 13 &nbsp;|&nbsp; p = 2.000.000<br>
+      Mo = L + (d₁ / (d₁ + d₂)) × p<br>
+      Mo = 1 + (15 / (15 + 13)) × 2.000.000<br>
+      Mo = 1 + (15/28) × 2.000.000<br>
+      Mo ≈ <strong style="color:var(--aqua)">Rp 1.071.430</strong>
+
+    </p>
+  </div>
+</section>
+
+<div class="glow-line"></div>
+
+<!-- DIAGRAM -->
+<section id="diagram">
+  <div class="section-header">
+    <span class="section-eyebrow">✦ Bab III ✦</span>
+    <h2 class="section-title">Penyajian Diagram</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="diagram-grid">
+    <div>
+      <img src="diagram_batang_moona.png" alt="Diagram Batang Revenue Superchat" class="diagram-img">
+    </div>
+    <div>
+      <img src="diagram_lingkaran_moona.png" alt="Diagram Lingkaran Distribusi Frekuensi" class="diagram-img">
+    </div>
+    <div class="diagram-full">
+      <img src="histogram_moona.png" alt="Histogram Distribusi Frekuensi" class="diagram-img">
+    </div>
+  </div>
+
+  <br>
+  <div class="card">
+    <h3 class="card-title">Analisis Diagram</h3>
+    <p>
+      Dari histogram terlihat bahwa <strong style="color:var(--moon-gold)">75%</strong> stream
+      (15 dari 20) menghasilkan superchat di bawah Rp 2.000.000, menunjukkan distribusi
+      <em>right-skewed</em> (menceng kanan). Lonjakan ekstrem terjadi pada rangkaian
+      <em>#AnotherMoonDay</em> (14–15 Feb 2026) yang menembus Rp 6–9 juta sebagai outlier signifikan.
+      Diagram batang memperlihatkan perbandingan antar stream secara individual, sementara
+      diagram lingkaran menegaskan dominasi kelas pertama sebesar <strong style="color:var(--moon-gold)">75%</strong>
+      dari keseluruhan data.
+    </p>
+  </div>
+</section>
+
+<div class="glow-line"></div>
+
+<!-- KESIMPULAN -->
+<section id="kesimpulan">
+  <div class="section-header">
+    <span class="section-eyebrow">✦ Bab IV ✦</span>
+    <h2 class="section-title">Kesimpulan</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="konten">
+    <div class="quote-box">
+      Berdasarkan analisis data revenue superchat dari 20 stream terakhir Moona Hoshinova,
+      sebagian besar stream menghasilkan superchat di kisaran Rp 82.236 hingga Rp 2.000.000,
+      dengan lonjakan signifikan pada event khusus seperti birthday stream dan unarchived karaoke.
+    </div>
+
+    <div class="card">
+      <h3 class="card-title">Temuan Utama</h3>
+      <p>
+        Dari distribusi frekuensi, rata-rata (mean) revenue superchat per stream adalah
+        <strong style="color:var(--moon-gold)">Rp 2.100.000</strong>,
+        median <strong style="color:var(--moon-gold)">Rp 1.333.334</strong>,
+        dan modus <strong style="color:var(--moon-gold)">Rp 1.071.430</strong>.
+        Mean yang jauh di atas median mengindikasikan adanya <em>outlier</em> tinggi —
+        Birthday Countdown (Rp 9.826.873) — yang menarik rata-rata ke atas secara signifikan.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title">Saran & Refleksi</h3>
+      <p>
+        Data menunjukkan bahwa <em>event khusus</em> seperti birthday stream, karaoke unarchive,
+        dan reveal aksesoris baru menghasilkan superchat jauh di atas rata-rata harian.
+        Hal ini mencerminkan antusiasme tinggi komunitas Moonafic pada momen-momen spesial,
+        dan menjadi bahan analisis menarik terkait ekonomi kreator konten digital di era VTuber.
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="glow-line"></div>
+<footer>
+  <span class="footer-moon">🌙</span>
+  <p>Proyek Kokurikuler Matematika · Statistika Kelas XI</p>
+  <p style="margin-top:8px;">Dibuat oleh <strong>Ipan Maulana</strong> · <strong>XI TKJ 2</strong> · <strong>2026</strong></p>
+  <p style="margin-top:10px;">Data bersumber dari <strong>Playboard.co</strong> · Moona Hoshinova Ch. hololive-ID</p>
+  <p style="margin-top:16px; opacity:.4;">✦ &nbsp; ✦ &nbsp; ✦</p>
+</footer>
+
+</body>
+</html>
